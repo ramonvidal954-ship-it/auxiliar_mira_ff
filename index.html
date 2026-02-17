@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Auxílio Mira FF Max @RAMON 💀</title>
+<style>
+body { background: #000; color: #ff00ff; font-family: monospace; text-align: center; margin: 0; }
+.purple-btn { background: #8a2be2; color: white; border: none; padding: 15px 30px; font-size: 20px; border-radius: 10px; cursor: pointer; }
+#crosshair { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 30px; height: 30px; border: 3px solid #ff00ff; border-radius: 50%; pointer-events: none; z-index: 9999; display: none; }
+.options { margin: 20px; }
+input[type=checkbox] { transform: scale(2); margin: 10px; }
+#resultado { background: #111; color: lime; padding: 20px; margin: 20px; border-radius: 10px; font-size: 18px; }
+</style>
+</head>
+<body>
+<h1>AUXÍLIO DE MIRA FF MAX</h1>
+<div class="options">
+<label><input type="checkbox" id="ambos"> Ambos</label><br>
+<label><input type="checkbox" id="fov"> FOV</label><br>
+<label><input type="checkbox" id="head"> Headshot</label>
+</div>
+<button class="purple-btn" onclick="gerar()">GERAR</button>
+<button class="purple-btn" onclick="copiar()" style="display:none;" id="copiarBtn">COPIAR SENSI</button>
+<div id="crosshair"></div>
+<div id="resultado"></div>
+
+<script>
+function gerar() {
+  let opts = [];
+  if (document.getElementById('ambos').checked) opts.push('Ambos');
+  if (document.getElementById('fov').checked) opts.push('FOV');
+  if (document.getElementById('head').checked) opts.push('Headshot');
+  if (opts.length == 0) { alert('Escolhe uma opção!'); return; }
+  document.getElementById('resultado').innerHTML = `Sensi pra ${opts.join(' + ')} no Tab M9:<br>Geral: 139<br>Red Dot: 177<br>2x: 158<br>4x: 192<br>AWM: 141<br>Olhadinha: 165<br><br>Cole no FF Max! 💀`;
+  document.getElementById('copiarBtn').style.display = 'inline';
+  // Preview crosshair
+  document.getElementById('crosshair').style.display = 'block';
+  setTimeout(() => { document.getElementById('crosshair').style.display = 'none'; }, 3000);
+}
+function copiar() {
+  const texto = document.getElementById('resultado').innerText;
+  navigator.clipboard.writeText(texto).then(() => alert('Copiado! Cola no FF'));
+}
+</script>
+</body>
+  </html>
